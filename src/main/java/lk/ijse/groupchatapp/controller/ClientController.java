@@ -1,7 +1,9 @@
 package lk.ijse.groupchatapp.controller;
 
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
@@ -42,7 +44,7 @@ public class ClientController implements Initializable {
         disconnectBtn.setDisable(true);
     }
 
-    public void connectToServer(javafx.event.ActionEvent actionEvent) {
+    public void connectToServer(ActionEvent actionEvent) {
         if (isConnected) {
             showAlert("Already connected to server!");
             return;
@@ -106,7 +108,7 @@ public class ClientController implements Initializable {
         }).start();
     }
 
-    public void disconnectFromServer(javafx.event.ActionEvent actionEvent) {
+    public void disconnectFromServer(ActionEvent actionEvent) {
         if (!isConnected) {
             showAlert("Not connected to server!");
             return;
@@ -145,7 +147,7 @@ public class ClientController implements Initializable {
         }
     }
 
-    public void sendMsg(javafx.event.ActionEvent actionEvent) {
+    public void sendMsg(ActionEvent actionEvent) {
         if (!isConnected) {
             showAlert("Not connected to server!");
             return;
@@ -181,14 +183,14 @@ public class ClientController implements Initializable {
                 msg.setStyle("-fx-background-color: #4a90e2; -fx-text-fill: white; -fx-padding: 8 12; -fx-background-radius: 15;");
                 bubble.setAlignment(Pos.CENTER_RIGHT);
 
-                HBox.setMargin(msg, new javafx.geometry.Insets(5, 20, 5, 300));
+                HBox.setMargin(msg, new Insets(5, 20, 5, 300));
                 bubble.getChildren().add(msg);
                 break;
 
             case "server":
                 msg.setStyle("-fx-background-color: #34c759; -fx-text-fill: white; -fx-padding: 8 12; -fx-background-radius: 15;");
                 bubble.setAlignment(Pos.CENTER_LEFT);
-                HBox.setMargin(msg, new javafx.geometry.Insets(5, 200, 5, 20));
+                HBox.setMargin(msg, new Insets(5, 200, 5, 20));
                 bubble.getChildren().add(msg);
                 break;
 

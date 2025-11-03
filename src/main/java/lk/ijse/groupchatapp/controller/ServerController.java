@@ -1,6 +1,7 @@
 package lk.ijse.groupchatapp.controller;
 
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -28,6 +29,7 @@ public class ServerController implements Initializable {
     public VBox chatDisplay;
     public Button imageUpload;
     public Label clientCountLabel;
+    public Button stopServerBtn;
 
     private ServerSocket serverSocket;
     private ConcurrentHashMap<String, ClientHandler> clients = new ConcurrentHashMap<>();
@@ -77,7 +79,7 @@ public class ServerController implements Initializable {
         }).start();
     }
 
-    public void sendMsg(javafx.event.ActionEvent actionEvent) {
+    public void sendMsg(ActionEvent actionEvent) {
         try {
             String message = msgInput.getText().trim();
             if (!message.isEmpty()) {
@@ -226,6 +228,7 @@ public class ServerController implements Initializable {
         public ClientHandler(Socket socket, String username) {
             this.socket = socket;
             this.username = username;
+
             try {
                 this.dOS = new DataOutputStream(socket.getOutputStream());
                 this.dIS = new DataInputStream(socket.getInputStream());
